@@ -1,0 +1,235 @@
+addBank('jk-mcq2-2021',[
+{n:1,t:"Pengendalian Persediaan",q:"Target pengelolaan persediaan farmasi adalah …",
+o:["Mengulur waktu tunggu","Antisipasi kenaikan permintaan yang tidak menentu","Kepuasan pasien","Kendali harga unit obat"],a:1,k:"p",c:"s",
+e:"<p>Persediaan (terutama safety stock) berfungsi sebagai <b>penyangga</b> terhadap permintaan yang fluktuatif dan waktu tunggu pemasok yang tidak pasti, sehingga obat tidak kosong saat dibutuhkan.</p>",
+d:["Waktu tunggu justru ingin dipersingkat, bukan diulur.","Benar.","Kepuasan pasien adalah dampak akhir, bukan target teknis pengelolaan persediaan.","Harga unit ditentukan pemasok dan kebijakan harga, bukan oleh persediaan."]},
+
+{n:2,t:"Perizinan & SDM Kefarmasian",q:"Surat izin pendirian apotek adalah …",
+o:["SIA","STRA","STRTTK"],a:0,k:"p",c:"t",
+e:"<p><b>SIA (Surat Izin Apotek)</b> adalah izin untuk menyelenggarakan apotek. STRA dan STRTTK adalah surat registrasi tenaga kefarmasian, bukan izin sarana.</p>",
+d:["Benar.","Registrasi apoteker.","Registrasi tenaga teknis kefarmasian."]},
+
+{n:3,t:"Distribusi & CDOB",q:"Masa berlaku izin PBF pusat adalah …",
+o:["5 tahun","10 tahun","15 tahun","3 tahun","Tidak ada masa berlaku"],a:0,k:"p",c:"s",
+e:"<p>Permenkes 1148/2011 tentang PBF: izin PBF berlaku <b>5 tahun</b> dan dapat diperpanjang selama memenuhi persyaratan.</p>",
+d:["Benar menurut Permenkes 1148/2011.","Tidak sesuai ketentuan.","Tidak sesuai ketentuan.","Tidak sesuai ketentuan.","Dalam rezim perizinan berbasis risiko, sebagian izin berlaku selama memenuhi persyaratan. Pengecoh bila soal mengacu aturan baru."],
+u:"Perizinan PBF kini lewat OSS berbasis risiko (PP 5/2021 dan turunannya). Periksa ketentuan masa berlaku terbaru di materi Regulasi Distribusi Obat."},
+
+{n:4,t:"Perizinan & SDM Kefarmasian",q:"STRA dikeluarkan oleh siapa?",
+o:["Komite Farmasi Nasional","IAI","Konsil Tenaga Kesehatan","Dinkes kota/kabupaten"],a:[0,2],k:"p",c:"s",
+f:"Dua opsi dinilai benar karena aturannya berubah: KFN menurut PP 51/2009, Konsil menurut UU 17/2023.",
+e:"<p>Menurut PP 51/2009, STRA diterbitkan oleh <b>Komite Farmasi Nasional (KFN)</b>. Sejak UU 17/2023 tentang Kesehatan, STR tenaga kesehatan diterbitkan oleh <b>Konsil</b> atas nama Menteri dan berlaku seumur hidup.</p>",
+d:["Benar menurut PP 51/2009.","IAI memberi rekomendasi untuk SIPA, tidak menerbitkan STRA.","Benar menurut aturan terkini (UU 17/2023).","Dinkes menerbitkan izin praktik (SIPA), bukan registrasi."],
+u:"Untuk UKAI saat ini, gunakan aturan UU 17/2023: STR diterbitkan Konsil dan berlaku seumur hidup."},
+
+{n:5,t:"Manajemen & Bisnis Apotek",q:"Konsep organizing dalam manajemen adalah …",
+o:["Mengelola SDM dengan optimasi pelayanan","Perencanaan anggaran keuangan","Evaluasi semua pelayanan"],a:0,k:"p",c:"s",
+e:"<p>Fungsi manajemen POAC: Planning, <b>Organizing</b>, Actuating, Controlling. Organizing adalah menyusun struktur, membagi tugas, dan mengatur sumber daya (terutama SDM) agar pekerjaan berjalan optimal.</p>",
+d:["Benar.","Termasuk fungsi planning.","Termasuk fungsi controlling."]},
+
+{n:6,t:"Swamedikasi & Self-care",x:1,q:"Pasien sakit lambung karena lingkungan. Hal tersebut termasuk …",
+f:"Duplikat CIMOL 2 no. 44. Konteks soal tidak cukup jelas, sehingga tidak dinilai.",
+o:["Mental well being","Social functioning","Health function","Role functioning","Physical functioning"],a:null,
+e:"<p>Opsi-opsi ini adalah domain kualitas hidup terkait kesehatan (misalnya SF-36). Bila yang dinilai adalah keluhan fisiknya, domainnya <b>physical functioning</b>. Bila “lingkungan” berarti tekanan sosial yang memicu keluhan, penekanannya ke <b>mental well-being</b>.</p>",
+d:["Relevan bila penyebabnya stres psikososial.","Dampak pada relasi sosial.","Bukan istilah domain baku.","Dampak pada peran sehari-hari.","Relevan bila yang dinilai keluhan fisiknya."]},
+
+{n:7,t:"Swamedikasi & Self-care",q:"Peran individu dalam mengelola pengobatan, gejala, dan perubahan perilaku disebut …",
+o:["Self management","Self awareness","Health literacy"],a:0,k:"p",c:"t",
+e:"<p><b>Self-management</b> adalah kemampuan mengelola gejala, pengobatan, konsekuensi kondisi, dan perubahan gaya hidup.</p>",
+d:["Benar.","Kesadaran diri, belum sampai pengelolaan.","Kemampuan memahami informasi kesehatan, prasyarat self-management."]},
+
+{n:8,t:"Regulasi Kefarmasian",x:1,q:"Omnibus law kesehatan adalah undang-undang …",
+f:"Tidak ada opsi yang tepat. Omnibus law kesehatan adalah UU No. 17 Tahun 2023; opsi “17 tahun 1997” dan “51 tahun 2023” keduanya keliru. Soal tidak dinilai.",
+o:["UU No. 17 Tahun 1997","UU No. 36 Tahun 2009","UU No. 35 Tahun 2009","UU No. 5 Tahun 2009","UU No. 51 Tahun 2023"],a:null,
+e:"<p>Omnibus law kesehatan adalah <b>UU No. 17 Tahun 2023 tentang Kesehatan</b>. Undang-undang ini menggabungkan dan mencabut banyak UU sebelumnya, termasuk UU 36/2009 tentang Kesehatan dan UU 36/2014 tentang Tenaga Kesehatan.</p>",
+d:["Nomornya benar, tahunnya keliru.","UU Kesehatan lama, sudah dicabut UU 17/2023.","UU Narkotika.","Tidak ada UU kesehatan dengan nomor ini; UU Psikotropika adalah UU 5/1997.","Tahunnya benar, nomornya keliru."]},
+
+{n:9,t:"Swamedikasi & Self-care",q:"Maksud dari “days in bed” adalah …",
+o:["Kenyamanan tidur pasien karena masalah kesehatan","Aktivitas berbaring di atas tempat tidur"],a:1,k:"p",c:"s",
+e:"<p><b>Days in bed (bed days)</b> adalah indikator disabilitas: jumlah hari seseorang harus berbaring di tempat tidur karena sakit. Indikator ini menggambarkan beratnya dampak penyakit terhadap aktivitas.</p>",
+d:["Bukan pengertian indikator ini; kualitas tidur adalah ukuran lain.","Benar. Hari yang dihabiskan berbaring karena sakit."]},
+
+{n:10,t:"Regulasi Kefarmasian",q:"Undang-undang yang mengatur lorazepam adalah …",
+f:"Di sumber tertulis “PP”. Jenis peraturan yang benar adalah UU No. 5 Tahun 1997.",
+o:["PP No. 35 Tahun 2009","PP No. 35 Tahun 2014","PP No. 5 Tahun 1997","PP No. 36 Tahun 2009","PP No. 36 Tahun 2014"],a:2,k:"p",c:"t",
+e:"<p>Lorazepam adalah <b>psikotropika golongan IV</b>, diatur dalam <b>UU No. 5 Tahun 1997 tentang Psikotropika</b>. Psikotropika golongan I dan II telah dipindahkan menjadi narkotika golongan I oleh UU 35/2009, tetapi golongan III dan IV tetap diatur UU 5/1997.</p>",
+d:["Nomor dan tahun ini adalah UU Narkotika.","Tidak relevan.","Benar secara nomor dan tahun (jenisnya UU).","Nomor dan tahun ini adalah UU Kesehatan lama.","Nomor dan tahun ini adalah UU Tenaga Kesehatan lama."]},
+
+{n:11,t:"Perencanaan & Pengadaan",q:"Poin yang termasuk prinsip dalam pelaksanaan seleksi (selection) pada drug management cycle adalah …",
+o:["Determinasi penyakit","Drug of choice","Risk and benefit","Standar terapi","Formularium RS"],a:2,k:"p",c:"r",
+e:"<p>Dalam siklus manajemen obat (MSH), seleksi obat didasarkan pada bukti efikasi dan keamanan, yaitu <b>perbandingan manfaat dan risiko</b>, serta efektivitas biaya. Pola penyakit, standar terapi, dan formularium adalah masukan atau hasil seleksi, bukan prinsipnya.</p>",
+d:["Pola penyakit adalah data masukan seleksi.","Drug of choice adalah hasil penilaian, bukan prinsip.","Benar menurut prinsip seleksi berbasis bukti.","Standar terapi adalah acuan masukan.","Formularium adalah produk akhir seleksi."]},
+
+{n:12,t:"Regulasi Kefarmasian",q:"Golongan obat psikotropika yang banyak digunakan di Provinsi DIY adalah …",
+f:"Soal ini merujuk data lokal dari materi kuliah yang tidak tersedia. Kunci disusun dengan eliminasi.",
+o:["Diazepam dan clonazepam","Diazepam dan tramadol","Alprazolam dan tramadol","Alprazolam dan diazepam","Alprazolam dan clonazepam"],a:3,k:"p",c:"r",
+e:"<p>Tramadol <b>bukan psikotropika</b>; ia termasuk obat-obat tertentu (OOT). Itu menggugurkan dua opsi. Di antara pasangan benzodiazepin yang tersisa, alprazolam dan diazepam adalah yang paling banyak diresepkan secara umum. Konfirmasikan data DIY ke materi atau dosen.</p>",
+d:["Keduanya psikotropika, tetapi bukan pasangan yang paling lazim.","Tramadol bukan psikotropika.","Tramadol bukan psikotropika.","Paling mungkin berdasarkan pola peresepan umum.","Keduanya psikotropika, tetapi bukan pasangan yang paling lazim."]},
+
+{n:13,t:"Perilaku Kesehatan & Promkes",q:"Peran integrasi antara aspek sosial budaya dengan kebijakan kesehatan dalam promosi kesehatan adalah …",
+o:["Sebagai pelengkap","Sebagai barrier","Sebagai basis","Sebagai katalis","Sebagai katarsis"],a:2,k:"p",c:"r",
+e:"<p>Program promosi kesehatan hanya berhasil bila sesuai dengan nilai, kebiasaan, dan budaya masyarakat. Karena itu aspek sosial budaya dijadikan <b>dasar (basis)</b> perumusan kebijakan dan intervensi, bukan sekadar tambahan.</p>",
+d:["Terlalu kecil perannya; budaya bukan sekadar tambahan.","Budaya bisa menjadi hambatan, tetapi integrasi bertujuan sebaliknya.","Benar menurut pendekatan berbasis budaya.","Katalis mempercepat, tetapi bukan fondasi. Pengecoh kuat.","Istilah psikologis, tidak relevan."]},
+
+{n:14,t:"Pengelolaan Sediaan Farmasi",q:"Persiapan vaksin polio yang diteteskan di mulut bayi pada suhu berapa?",
+o:["2–8 °C","3–7 °C","-25 sampai -15 °C","Di atas 2 °C","30 °C"],a:0,k:"s",c:"t",
+e:"<p>Vaksin polio tetes (OPV) dapat disimpan beku di gudang provinsi atau kabupaten, tetapi di fasilitas pelayanan dan saat persiapan pemberian disimpan pada <b>2–8 °C</b> (dalam vaccine carrier dengan cool pack).</p>",
+d:["Benar.","Bukan rentang baku rantai dingin.","Suhu penyimpanan beku jangka panjang di gudang, bukan saat persiapan pemberian. Pengecoh kuat.","Terlalu longgar; suhu di atas 8 °C merusak potensi vaksin.","Merusak vaksin."]},
+
+{n:15,t:"Distribusi & CDOB",q:"Peraturan tentang CDOB adalah …",
+f:"Dua opsi dinilai benar: Per BPOM 9/2019 adalah peraturan CDOB, dan Per BPOM 6/2020 adalah perubahannya.",
+o:["Perka BPOM No. 5 Tahun 2019","Perka BPOM No. 9 Tahun 2019","Perka BPOM No. 6 Tahun 2020","Perka BPOM No. 12 Tahun 2019","Perka BPOM No. 9 Tahun 2020"],a:[1,2],k:"p",c:"s",
+e:"<p><b>Peraturan BPOM No. 9 Tahun 2019</b> tentang Pedoman Teknis CDOB, kemudian diubah dengan <b>Peraturan BPOM No. 6 Tahun 2020</b>. Keduanya bersama-sama mengatur CDOB.</p>",
+d:["Tidak mengatur CDOB.","Benar. Peraturan CDOB.","Benar. Perubahan peraturan CDOB.","Tidak mengatur CDOB.","Tidak mengatur CDOB."],
+u:"Soal CIMOL 2022 menyebut Peraturan BPOM No. 20 Tahun 2025 tentang CDOB. Cek di materi Regulasi Distribusi Obat apakah peraturan ini menggantikan Per BPOM 9/2019 jo. 6/2020."},
+
+{n:16,t:"Kepuasan Pelanggan & SERVQUAL",q:"Disebut apakah komponen kepuasan pelanggan di apotek yang terkait penilaian kualitas produk?",
+f:"Nomor soal di sumber tertulis 20.",
+o:["Empathy","Reliability","Responsiveness","Tangible","Assurance"],a:3,k:"p",c:"r",
+e:"<p>Dalam SERVQUAL, <b>tangible</b> mencakup bukti fisik yang dapat dilihat dan dinilai pelanggan: fasilitas, peralatan, penampilan petugas, dan produk yang diterima. Penilaian kualitas produk paling dekat dengan dimensi ini.</p>",
+d:["Komunikasi dan perhatian personal.","Keandalan layanan sesuai janji. Pengecoh kuat bila diartikan konsistensi mutu.","Kecepatan dan kesigapan.","Benar.","Kompetensi dan rasa percaya."]},
+
+{n:17,t:"KONAS & KOTRANAS",q:"Manakah strategi yang sesuai dengan tujuan KONAS dalam hal peningkatan akses obat?",
+o:["Rasionalisasi harga obat","Cara Distribusi Obat yang Baik","Promosi kesehatan","Cara Pembuatan Obat yang Baik","Pharmacovigilance"],a:0,k:"p",c:"s",
+e:"<p>Akses mencakup keterjangkauan harga. Strategi KONAS untuk itu antara lain <b>rasionalisasi harga obat</b> dan penerapan obat generik.</p>",
+d:["Benar.","Standar mutu distribusi.","Strategi penggunaan obat rasional.","Standar mutu produksi.","Strategi pengawasan keamanan obat."]},
+
+{n:18,t:"Perizinan & SDM Kefarmasian",q:"Surat registrasi praktik apoteker di fasilitas pelayanan kefarmasian komunitas adalah …",
+f:"Istilah “registrasi praktik” di soal ambigu. Frasa “di fasilitas pelayanan kefarmasian” menunjuk izin praktik.",
+o:["SIA","SIPA","STRA","SIPTTK","STRTTK"],a:1,k:"p",c:"r",
+e:"<p>Dokumen yang terikat pada <b>tempat praktik</b> di fasilitas pelayanan kefarmasian adalah <b>SIPA</b>. STRA adalah registrasi yang berlaku umum, tidak terikat tempat.</p>",
+d:["Izin sarana apotek, bukan apoteker.","Benar.","Registrasi umum, tidak terikat fasilitas. Pengecoh kuat karena kata “registrasi”.","Izin praktik TTK.","Registrasi TTK."]},
+
+{n:19,t:"Swamedikasi & Self-care",q:"Level health literacy yang mana: pasien datang ke apotek mengeluh karena mengonsumsi asam mefenamat 5 kali sehari.",
+o:["Peningkatan berobat sendiri","DRP","Peningkatan efek samping yang tidak diinginkan","Peningkatan biaya pengobatan yang tidak seharusnya"],a:1,k:"p",c:"s",
+e:"<p>Asam mefenamat lazimnya 3 kali sehari. Lima kali sehari adalah <b>dosis berlebih</b>, salah satu kategori <b>DRP</b>, akibat pasien tidak memahami aturan pakai.</p>",
+d:["Berobat sendiri tidak salah; masalahnya cara pakai.","Benar.","Akibat dari DRP, bukan kategorinya.","Bukan masalah utama."]},
+
+{n:20,t:"Swamedikasi & Self-care",q:"Level health literacy yang mana: seorang ibu datang ke apotek dengan keluhan anak kecil muntah-muntah setelah minum obat.",
+o:["Peningkatan efek samping pada anak","Medication error","Peningkatan pengobatan"],a:1,k:"p",c:"s",
+e:"<p>Versi lengkap soal ini (CIMOL 2 no. 6) menyebut obat diberikan melebihi frekuensi anjuran. Kesalahan pemakaian oleh keluarga adalah <b>medication error</b>.</p>",
+d:["Akibat, bukan kategori masalahnya.","Benar.","Tidak ada perbaikan pengobatan."]},
+
+{n:21,t:"Perizinan & SDM Kefarmasian",q:"Siapa yang mengeluarkan SIPA?",
+o:["MKEAI","PAFI","IAI","KFN","Dinas kesehatan kab/kota"],a:4,k:"p",c:"t",
+e:"<p>SIPA diterbitkan <b>pemerintah daerah kabupaten/kota</b> melalui Dinas Kesehatan, dengan rekomendasi organisasi profesi sebagai syarat.</p>",
+d:["Majelis etik.","Organisasi ahli farmasi.","Memberi rekomendasi, bukan izin.","Dulu menerbitkan STRA.","Benar."]},
+
+{n:22,t:"Distribusi & CDOB",q:"Berapa kali minimal kalibrasi alat ukur di PBF?",
+o:["1 tahun sekali","2 kali setahun","Cukup 1 kali sampai alat rusak","5 tahun sekali","2 tahun sekali"],a:0,k:"p",c:"s",
+e:"<p>Pedoman CDOB mensyaratkan peralatan pemantau suhu dan alat ukur kritis <b>dikalibrasi sekurang-kurangnya sekali setahun</b>, dengan dokumentasi hasil kalibrasi.</p>",
+d:["Benar.","Boleh lebih sering, tetapi bukan batas minimal.","Melanggar CDOB.","Terlalu jarang.","Terlalu jarang."]},
+
+{n:23,t:"Perizinan & SDM Kefarmasian",q:"SIA dikeluarkan oleh siapa?",
+f:"Dua opsi dinilai benar karena kewenangan penerbitan bergantung pada pelimpahan di tiap daerah.",
+o:["Dinkes","Badan Investasi dan Penanaman Modal","IAI","KFN"],a:[0,1],k:"p",c:"s",
+e:"<p>Permenkes 9/2017: SIA diterbitkan Bupati/Wali Kota dan dapat dilimpahkan ke <b>Dinas Kesehatan</b>. Dalam perizinan berbasis risiko (OSS), banyak daerah menerbitkannya melalui <b>dinas penanaman modal dan PTSP</b>, dengan verifikasi teknis oleh Dinkes.</p>",
+d:["Benar menurut Permenkes 9/2017.","Benar dalam praktik perizinan OSS di banyak daerah.","Organisasi profesi, tidak menerbitkan izin.","Dulu menerbitkan STRA, tidak menerbitkan izin sarana."]},
+
+{n:24,t:"Obat Publik",q:"Institusi yang berhubungan dengan keluarga dalam visi Indonesia Sehat adalah …",
+o:["Klinik pratama","Toko obat","Puskesmas","Apotek","Rumah sakit"],a:2,k:"p",c:"t",
+e:"<p>Program Indonesia Sehat dengan Pendekatan Keluarga (<b>PIS-PK</b>) dilaksanakan oleh <b>puskesmas</b> melalui kunjungan rumah dan pendataan 12 indikator keluarga sehat.</p>",
+d:["Bukan pelaksana PIS-PK.","Bukan pelaksana PIS-PK.","Benar.","Bukan pelaksana PIS-PK.","Fokus pada layanan rujukan."]},
+
+{n:25,t:"Obat Publik",q:"Program Indonesia Sehat bertujuan …",
+o:["Agar seluruh keluarga Indonesia memiliki KIS","Agar seluruh keluarga Indonesia masuk dalam asuransi kesehatan","Agar seluruh keluarga Indonesia bisa menaikkan derajat kesehatannya"],a:2,k:"p",c:"t",
+e:"<p>Tujuan Program Indonesia Sehat adalah <b>meningkatkan derajat kesehatan dan status gizi masyarakat</b>. Kepesertaan JKN/KIS adalah salah satu sarana, bukan tujuan akhir.</p>",
+d:["Sarana, bukan tujuan akhir.","Sarana, bukan tujuan akhir.","Benar."]},
+
+{n:26,t:"Distribusi & CDOB",q:"Pedoman PBF dalam operasional adalah …",
+o:["CPOB","CPOTB","CDOB","CPOB (tertulis dua kali di sumber)"],a:2,k:"p",c:"t",
+e:"<p>PBF adalah sarana distribusi, sehingga pedoman operasionalnya adalah <b>CDOB</b> (Cara Distribusi Obat yang Baik).</p>",
+d:["Pedoman industri farmasi.","Pedoman industri obat tradisional.","Benar.","Pedoman industri farmasi."]},
+
+{n:27,t:"Perencanaan & Pengadaan",q:"Pertimbangan dalam proses seleksi pada drug management cycle adalah …",
+o:["Level of use","Jumlah perbekalan yang rusak","Permintaan pasien","Jumlah stok obat yang habis"],a:0,k:"p",c:"s",
+e:"<p>Seleksi obat menyesuaikan <b>tingkat pelayanan (level of use)</b>: obat untuk puskesmas berbeda dengan rumah sakit rujukan. Data rusak dan stok habis adalah urusan pengelolaan persediaan, bukan seleksi.</p>",
+d:["Benar.","Data pengendalian persediaan.","Seleksi berbasis bukti dan kebutuhan pelayanan, bukan permintaan individual.","Data pengendalian persediaan."]},
+
+{n:28,t:"Perencanaan & Pengadaan",q:"Poin yang merupakan komponen fase procurement pada drug management cycle adalah …",
+o:["Prescribing","Store management","Drug quality","Stock entry","Consumption"],a:2,k:"p",c:"s",
+e:"<p>Fase procurement mencakup kuantifikasi, pemilihan metode pengadaan dan pemasok, kontrak, serta <b>jaminan mutu obat</b> yang dibeli (pemeriksaan saat penerimaan).</p>",
+d:["Fase use.","Fase distribution.","Benar.","Pencatatan persediaan, fase distribution.","Fase use."]},
+
+{n:29,t:"Manajemen & Bisnis Apotek",q:"Hal utama yang perlu diperhatikan dalam penentuan lokasi apotek adalah …",
+o:["Kepadatan penduduk","Karakteristik penduduk","Jalur transportasi umum","Ekonomi penduduk"],a:0,k:"p",c:"r",
+e:"<p>Studi kelayakan lokasi apotek menilai beberapa faktor, tetapi <b>kepadatan penduduk</b> paling menentukan besarnya potensi pasar. Faktor lain memperkuat atau memperlemah potensi tersebut.</p>",
+d:["Benar menurut potensi pasar.","Faktor pendukung analisis pasar.","Faktor aksesibilitas, pendukung.","Faktor daya beli, pendukung. Pengecoh kuat."]},
+
+{n:30,t:"Swamedikasi & Self-care",q:"Perilaku individu menghindari asap rokok untuk mengurangi risiko jantung koroner sesuai pilar self-care yang mana?",
+o:["Risk avoidance","Health literacy","Good hygiene","Physical activity"],a:0,k:"p",c:"t",
+e:"<p>Menghindari faktor risiko seperti asap rokok adalah pilar <b>risk avoidance</b>.</p>",
+d:["Benar.","Kemampuan memahami informasi kesehatan.","Kebersihan diri dan lingkungan.","Olahraga dan gerak."]},
+
+{n:31,t:"Manajemen & Bisnis Apotek",q:"Faktor internal keberhasilan suatu apotek adalah …",
+o:["Kualitas pelayanan kefarmasian","Karakteristik pengunjung apotek","Keberhasilan fasilitas kesehatan di sekitar apotek","Jumlah pesaing","Kepadatan penduduk"],a:0,k:"p",c:"t",
+e:"<p>Faktor <b>internal</b> berada dalam kendali apotek, seperti mutu pelayanan dan SDM. Opsi lainnya adalah faktor eksternal.</p>",
+d:["Benar.","Eksternal.","Eksternal.","Eksternal.","Eksternal."]},
+
+{n:32,t:"Sumpah Apoteker & Etika Islam",q:"Apakah diperbolehkan pengobatan menggunakan alkohol meskipun hanya sedikit?",
+o:["Wajib boleh menggunakan sepuasnya","Selalu haram","Boleh, jika tidak ada alternatif lain"],a:2,k:"p",c:"s",
+e:"<p>Kaidah <b>aḍ-ḍarūrāt tubīḥul maḥẓūrāt</b> (keadaan darurat membolehkan yang terlarang) membolehkan penggunaan bahan yang dilarang dalam obat bila <b>tidak ada alternatif</b> yang halal dan setara, dengan kadar seperlunya. Fatwa MUI juga membedakan alkohol dari industri khamr dengan alkohol non-khamr dalam obat.</p>",
+d:["Tidak ada kebolehan tanpa batas.","Terlalu mutlak; mengabaikan kaidah darurat dan fatwa terkait.","Benar."]},
+
+{n:33,t:"Perencanaan & Pengadaan",q:"Dokumen yang diserahkan apoteker atau rumah sakit ke PBF sebagai acuan pembelian adalah …",
+o:["Faktur","Surat pesanan","MoU","MoA"],a:1,k:"p",c:"t",
+e:"<p><b>Surat pesanan (SP)</b> yang ditandatangani apoteker adalah dasar PBF menyalurkan obat. Faktur justru dibuat PBF sebagai tagihan.</p>",
+d:["Dokumen tagihan dari PBF.","Benar.","Kesepakatan kerja sama umum, bukan dokumen pembelian per transaksi.","Kesepakatan kerja sama umum, bukan dokumen pembelian per transaksi."]},
+
+{n:34,t:"Distribusi & CDOB",q:"Dokumen pedoman yang digunakan PBF dalam mendistribusikan obat ke fasilitas kesehatan adalah …",
+f:"Opsi keempat kosong di sumber.",
+o:["MoU","Faktur","Surat pemesanan"],a:2,k:"p",c:"s",
+e:"<p>CDOB mewajibkan PBF menyalurkan obat <b>berdasarkan surat pesanan</b> yang sah dari fasilitas yang berwenang. Tanpa SP, penyaluran tidak boleh dilakukan.</p>",
+d:["Kerja sama umum, bukan dasar penyaluran per transaksi.","Dokumen tagihan yang menyertai pengiriman, bukan dasarnya. Pengecoh kuat.","Benar."]},
+
+{n:35,t:"Pengelolaan Sediaan Farmasi",q:"Pengelolaan obat setelah perencanaan adalah …",
+o:["Pengadaan","Pelaporan","Penyimpanan","Pemusnahan"],a:0,k:"p",c:"t",
+e:"<p>Urutan pengelolaan: perencanaan, <b>pengadaan</b>, penerimaan, penyimpanan, pemusnahan, pengendalian, pencatatan dan pelaporan.</p>",
+d:["Benar.","Tahap akhir.","Setelah penerimaan.","Tahap akhir siklus barang."]},
+
+{n:36,t:"Distribusi & CDOB",q:"PBF sediaan narkotika dan psikotropika selain Kimia Farma adalah …",
+f:"Soal merujuk contoh dari materi kuliah. Kunci perlu dikonfirmasi.",
+o:["Daya Madya Agung","Dian Farma","Rajawali Nusindo","Bernofarm"],a:2,k:"p",c:"r",
+e:"<p>Penyaluran narkotika dikendalikan sangat ketat dan dilakukan PBF milik negara dengan izin khusus. <b>Rajawali Nusindo</b> adalah PBF BUMN yang menyalurkan obat program pemerintah, sehingga paling mungkin dimaksud. Bernofarm adalah industri farmasi, bukan PBF.</p>",
+d:["Bukan PBF BUMN yang dikenal menyalurkan narkotika.","Bukan PBF BUMN yang dikenal menyalurkan narkotika.","Paling mungkin.","Industri farmasi, bukan PBF."]},
+
+{n:37,t:"Pelayanan Resep & Konseling",q:"Pasien yang berpotensi mengalami kegagalan komunikasi saat pemberian terapi adalah …",
+o:["Pasien dengan polifarmasi","Pasien dengan penyakit kompleks","Pasien geriatri","Pasien remaja","Pasien yang mendapatkan ESO"],a:2,k:"p",c:"s",
+e:"<p>Pasien <b>geriatri</b> sering mengalami penurunan pendengaran, penglihatan, dan daya ingat, yang langsung menghambat komunikasi. Polifarmasi dan penyakit kompleks meningkatkan risiko masalah obat, tetapi tidak dengan sendirinya mengganggu komunikasi.</p>",
+d:["Berisiko DRP, bukan hambatan komunikasi langsung.","Berisiko DRP, bukan hambatan komunikasi langsung.","Benar.","Umumnya tidak memiliki hambatan sensorik.","Masalah klinis, bukan komunikasi."]},
+
+{n:38,t:"Swamedikasi & Self-care",q:"Kesadaran dalam menggunakan suplemen sesuai anjuran ahli gizi termasuk pilar …",
+o:["Risk avoidance","Rational use of products","Good hygiene","Healthy eating","Health literacy"],a:1,k:"p",c:"s",
+e:"<p>Suplemen adalah produk, sehingga penggunaannya yang tepat masuk pilar <b>rational and responsible use of products and services</b>.</p>",
+d:["Menghindari faktor risiko.","Benar.","Kebersihan.","Pola makan sehari-hari. Pengecoh kuat.","Pemahaman informasi."]},
+
+{n:39,t:"Perizinan Apotek",q:"Sistem untuk segala proses registrasi dan pengajuan perizinan usaha disebut …",
+o:["OSS","OSS-RBA","SIAP","SIPNAP"],a:1,k:"p",c:"s",
+e:"<p>Sejak PP 5/2021, perizinan berusaha diajukan melalui <b>OSS-RBA</b> (Online Single Submission Risk-Based Approach), pengembangan dari OSS sebelumnya.</p>",
+d:["Versi sebelum berbasis risiko. Pengecoh kuat.","Benar.","Bukan sistem perizinan berusaha nasional.","Sistem pelaporan narkotika dan psikotropika."]},
+
+{n:40,t:"Manajemen & Bisnis Apotek",q:"Menawarkan obat yang lebih mahal disebut …",
+o:["Up selling","Cross selling","Bundle selling","Direct selling","Lead loss selling"],a:0,k:"p",c:"t",
+e:"<p><b>Up selling</b>: menawarkan versi produk yang lebih tinggi atau lebih mahal.</p>",
+d:["Benar.","Menawarkan produk pelengkap.","Menjual dalam paket.","Penjualan langsung tanpa perantara.","Menjual di bawah margin untuk menarik pengunjung."]},
+
+{n:41,t:"Sumpah Apoteker & Etika Islam",q:"Apa arti kaidah aḍ-ḍarūrāt tubīḥul maḥẓūrāt?",
+f:"Sumber hanya mencatat jawabannya, tanpa opsi.",o:[],a:null,k:"s",
+m:"Keadaan darurat membolehkan hal yang terlarang: zat yang haram boleh digunakan ketika dalam keadaan darurat.",
+e:"<p>Kaidah ini dibatasi kaidah pendampingnya: <b>mā ubīḥa liḍ-ḍarūrah yuqaddaru biqadrihā</b> (yang dibolehkan karena darurat hanya sebatas kebutuhannya). Dalam farmasi, artinya bahan haram dalam obat boleh dipakai bila tidak ada alternatif halal, dengan jumlah seperlunya.</p>"},
+
+{n:42,t:"Penjaminan Mutu Apotek",q:"Manakah yang merupakan proses dalam upaya perbaikan berkelanjutan dalam suatu organisasi?",
+o:["Kepuasan pelanggan","Supporting facility","Experience","Skill"],a:0,k:"p",c:"r",
+e:"<p>Perbaikan berkelanjutan (continuous quality improvement) berpusat pada <b>pelanggan</b>: kepuasan pelanggan diukur, dianalisis, lalu menjadi dasar perbaikan siklus berikutnya. Opsi lain adalah sumber daya, bukan proses perbaikan.</p>",
+d:["Benar menurut prinsip CQI yang berfokus pada pelanggan.","Sarana pendukung, bukan proses.","Pengalaman personal, bukan proses organisasi.","Kompetensi individu, bukan proses organisasi."]},
+
+{n:43,t:"Perencanaan & Pengadaan",q:"Kegiatan yang efisien dalam pengadaan adalah …",
+o:["Peningkatan pengadaan obat generik","Peningkatan suplemen untuk pasien geriatri","Penurunan pengadaan obat slow moving","Identifikasi kebutuhan obat generik"],a:2,k:"p",c:"r",
+e:"<p>Efisiensi pengadaan berarti modal tidak tertahan di barang yang lambat laku. <b>Mengurangi pengadaan obat slow moving</b> langsung menekan biaya penyimpanan dan risiko kedaluwarsa.</p>",
+d:["Menghemat biaya per unit, tetapi tidak otomatis efisien bila jumlahnya tidak sesuai kebutuhan. Pengecoh kuat.","Tidak terkait efisiensi pengadaan.","Benar.","Tahap perencanaan, bukan kegiatan pengadaan."]},
+
+{n:44,t:"KONAS & KOTRANAS",q:"Kebijakan KOTRANAS untuk pemberdayaan masyarakat adalah …",
+o:["Sosialisasi TOGA untuk masyarakat","Edukasi cara pembuatan obat tradisional yang baik","Sosialisasi izin industri kecil obat tradisional (IKOT)"],a:0,k:"p",c:"s",
+e:"<p>Pemberdayaan masyarakat dalam KOTRANAS diwujudkan melalui pemanfaatan <b>TOGA</b>.</p>",
+d:["Benar.","Menyasar produsen.","Menyasar pelaku usaha."]}
+]);
