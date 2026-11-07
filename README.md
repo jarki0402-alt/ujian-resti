@@ -1,0 +1,118 @@
+# Latihan Soal Ujian Mandiri Farmasi – Persiapan UKAI
+
+Aplikasi latihan soal Blok 20: Jarkom, Materi MCQ 1, Materi MCQ 2, dan Regulasi PMK.
+Situs statis tanpa proses build: HTML, CSS, dan JavaScript murni (Tailwind via CDN).
+
+## Struktur
+
+```
+index.html              Halaman utama, memuat CSS, app.js, dan semua bank soal
+assets/styles.css       Tampilan (tema terang dan gelap)
+assets/app.js           Mesin kuis: menu, mode belajar/ujian, timer, hasil, riwayat
+assets/img/             Gambar yang dipakai soal (misalnya tabel HNA)
+data/_assets.js         Daftar gambar yang dipakai soal
+data/<id-paket>.js      Satu file per paket soal
+scripts/build-single.mjs  Menggabungkan semuanya menjadi satu file HTML
+```
+
+## Menjalankan di komputer
+
+Buka folder ini lalu jalankan server statis apa saja, misalnya:
+
+```
+npx serve .
+```
+
+atau `python3 -m http.server`, lalu buka alamat yang ditampilkan. Membuka `index.html` langsung dengan klik dua kali juga bisa.
+
+## Deploy ke Vercel
+
+1. Push folder ini ke repositori GitHub.
+2. Di Vercel, pilih **Add New → Project**, lalu impor repositori tersebut.
+3. Pada **Framework Preset**, pilih **Other**. Kosongkan Build Command dan Output Directory.
+4. Klik **Deploy**.
+
+Setiap kali ada commit baru ke GitHub, Vercel otomatis memperbarui situsnya.
+
+## Menambah paket soal
+
+1. Simpan file paket di `data/`, misalnya `data/jk-mcq1-2020.js`.
+2. Tambahkan satu baris di `index.html`, di bawah baris bank soal yang lain:
+   ```html
+   <script src="data/jk-mcq1-2020.js"></script>
+   ```
+3. ID di dalam file (`addBank('jk-mcq1-2020', …)`) harus sama dengan ID paket di menu (`MENU` di `assets/app.js`). Paket yang sudah punya soal otomatis aktif di menu.
+
+ID untuk Materi MCQ 1, Materi MCQ 2, dan Regulasi memakai akhiran tipe soal:
+`m2-pajak:teori` untuk soal teori dan `m2-pajak:kasus` untuk studi kasus.
+
+## Format satu soal
+
+```js
+{n:1, t:"Topik", q:"Teks soal",
+ o:["Opsi A","Opsi B","Opsi C"],   // kosongkan [] untuk soal uraian
+ a:0,                               // indeks kunci; boleh array [1,2]; null = tidak dinilai
+ k:"p",                             // "s" kunci dari soal sumber, "p" disusun pembahas
+ c:"t",                             // keyakinan kunci: "t" tinggi, "s" sedang, "r" rendah
+ e:"<p>Pembahasan</p>",             // kenapa jawaban tepat
+ d:["Alasan opsi A","Alasan opsi B","Alasan opsi C"],  // bedah tiap opsi
+ u:"Catatan update regulasi",       // opsional
+ f:"Catatan tentang soal sumber",   // opsional
+ img:"hna",                         // opsional, kunci gambar di data/_assets.js
+ x:1,                               // opsional, tandai soal tidak dinilai
+ m:"Jawaban model"}                 // khusus soal uraian
+```
+
+## Membuat versi satu file (offline)
+
+```
+node scripts/build-single.mjs
+```
+
+Hasilnya `dist/latihan-ukai-farmasi.html`: satu file berisi semua soal dan gambar, bisa dibuka tanpa server. Tailwind dan font tetap dimuat dari internet, sehingga tampilan paling rapi saat online.
+
+## Catatan
+
+- Progres, soal yang salah, dan riwayat skor tersimpan di browser masing-masing pengguna (localStorage), tidak dikirim ke server.
+- Target nilai 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi UKAI.
+- Kunci bertanda keyakinan rendah sebaiknya dikonfirmasi ke dosen pengampu.
+
+## Isi bank soal (versi lengkap)
+
+| Kategori | Paket | Butir |
+|---|---|---|
+| Jarkom (bank soal sumber) | 8 paket CIMOL/MCQ 2019–2022 | 489 |
+| Materi MCQ 1 | Konas-Kotranas, Obat Publik, Penjaminan Mutu, Regulasi Distribusi, Standar Pelayanan Puskesmas | 427 |
+| Materi MCQ 2 | Pajak, Penetapan Harga, Resep/OWA, Swamedikasi, Perizinan, Pengendalian, AI, Sumpah Apoteker, Update Per-UU | 825 |
+| Regulasi & PMK | Identifikasi regulasi lintas materi (nomor, tahun, pasal) | 90 |
+| **Total** | | **1.831** |
+
+Setiap paket materi memiliki dua sesi: **teori** (jumlah menyesuaikan kedalaman PPT) dan **studi kasus** (50 butir).
+
+## Skrip pemeliharaan
+
+```bash
+python3 scripts/register.py                  # daftarkan semua file data/ ke index.html
+node scripts/shuffle-options.js data/FILE.js # acak posisi kunci (deterministik) untuk paket baru
+node scripts/validate.js                     # periksa kunci, bedah opsi, gambar, nomor ganda
+node scripts/build-single.mjs                # buat dist/latihan-ukai-farmasi.html (offline)
+```
+
+Alur menambah paket baru: simpan file di `data/` → `shuffle-options.js` → `register.py` → `validate.js` → commit dan push.
+
+## Catatan konten
+
+- Kunci berlabel keyakinan rendah (`c:"r"`) perlu dikonfirmasi ke dosen.
+- Regulasi yang sudah berubah diberi catatan update di bawah pembahasan.
+- Soal Materi MCQ 1 disusun dari PPT hasil scan (OCR); pasal dan angka mengikuti isi materi kuliah.
+
+## Versi offline
+
+File `offline/latihan-ukai-farmasi.html` berisi seluruh aplikasi dan bank soal dalam satu file.
+Bisa dibuka langsung di browser tanpa server, misalnya untuk dibagikan lewat WhatsApp atau Google Drive.
+Perbarui file ini setiap kali bank soal berubah:
+
+```bash
+node scripts/build-single.mjs && cp dist/latihan-ukai-farmasi.html offline/
+```
+# ujian-resti
