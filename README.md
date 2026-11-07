@@ -115,4 +115,3 @@ Perbarui file ini setiap kali bank soal berubah:
 ```bash
 node scripts/build-single.mjs && cp dist/latihan-ukai-farmasi.html offline/
 ```
-# ujian-resti

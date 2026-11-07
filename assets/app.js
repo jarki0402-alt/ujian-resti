@@ -124,7 +124,7 @@ function donut(parts,size,stroke,label){
 }
 
 /* ================= RENDER ================= */
-function render(){({home:renderHome,type:renderType,setup:renderSetup,quiz:renderQuiz,result:renderResult,history:renderHistory,histsum:renderHistSummary}[VIEW.name]||renderHome)()}
+function render(){document.body.dataset.view=VIEW.name||'home';({home:renderHome,type:renderType,setup:renderSetup,quiz:renderQuiz,result:renderResult,history:renderHistory,histsum:renderHistSummary}[VIEW.name]||renderHome)()}
 function topbar(extra){
   return `<header class="top no-print">
     <button class="logo" data-act="home" aria-label="Ke menu utama"><span class="mark" aria-hidden="true">℞</span><span class="hide-sm">Latihan Mandiri Farmasi</span></button>
@@ -153,12 +153,13 @@ function renderHome(){
        <div><div style="font-weight:800;font-size:17px">Lanjutkan sesi</div><div class="muted" style="font-size:14px;font-weight:600">${s.title}, soal ${s.idx+1} dari ${s.items.length}</div></div></div>
      <div style="display:flex;gap:8px"><button class="btn btn-sm" data-act="discard">Buang</button><button class="btn btn-navy btn-sm" data-act="resume">Lanjutkan</button></div>
    </div>`:''}
-  <div style="display:grid;gap:12px;margin-top:22px">
-   ${MENU.map(c=>{const n=countCat(c),ex=!!open[c.id];return `<section class="card cat">
+  <div class="home-cats">
+   ${MENU.map(c=>{const n=countCat(c),ex=!!open[c.id];return `<section class="card cat" data-cat="${c.id}">
      <button class="cat-row" data-act="toggle-cat" data-id="${c.id}" aria-expanded="${ex}">
        <span class="cat-ic" style="background:${c.icBg};color:${c.icFg}" aria-hidden="true">${c.ic}</span>
-       <span><span class="cat-t">${c.title}</span><div class="cat-d">${c.sub}. ${n?n+' soal':'Segera hadir'}</div></span>
+       <span><span class="cat-t">${c.title}</span><span class="cat-d" style="display:block">${c.sub}, ${c.items.length} paket</span></span>
        ${I.chev}
+       <span class="cat-n${n?'':' none'}">${n?n+'<small>soal</small>':'<small>Segera hadir</small>'}</span>
      </button>
      ${ex?`<div class="files">${c.items.map(it=>{const k=countItem(c,it);return `<button class="file" data-act="item" data-cat="${c.id}" data-id="${it.id}" ${k?'':'disabled'}>
         <span>${it.title}</span><span class="pill ${k?'navy':'soft'}" style="padding:4px 12px;font-size:13px">${k?k+' soal':'Menyusul'}</span></button>`}).join('')}</div>`:''}
@@ -314,8 +315,14 @@ function renderQuiz(){
       <div class="toast" id="toast"></div>
      </div>
      <aside class="side no-print">
-       <section class="card ringcard">${ring(filled/s.items.length,84,12,filled+' dari '+s.items.length+' soal terisi')}
-         <div><b>${filled}<small> / ${s.items.length}</small></b><span>soal terisi${ragu?`, ${ragu} ragu-ragu`:''}</span></div></section>
+       <section class="card ringcard">
+         <div class="rc-title">${s.title}</div>
+         <div class="rc-big" aria-hidden="true">${s.idx+1}</div>
+         <div class="rc-of">dari ${s.items.length} soal</div>
+         ${s.items.length<=80
+           ?`<div class="segs" role="img" aria-label="${filled} dari ${s.items.length} soal terisi">${s.items.map((_,i)=>`<i class="${nbClass(i).replace(/^nb/,'')}"></i>`).join('')}</div>`
+           :`<div class="segbar" role="img" aria-label="${filled} dari ${s.items.length} soal terisi"><i style="width:${Math.round(filled/s.items.length*100)}%"></i></div>`}
+         <div class="rc-stats"><span><b>${filled}</b> terisi</span>${ragu?`<span><b>${ragu}</b> ragu-ragu</span>`:''}</div></section>
        ${navHTML()}
        <button class="btn btn-line" style="width:100%" data-act="finish">${learn?'Selesai latihan':'Selesai ujian'}</button>
      </aside>
