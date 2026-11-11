@@ -51,7 +51,9 @@ const MENU=[
    {id:'m2-pengendalian',title:'Pengendalian Apotek 2026'},
    {id:'m2-ai',title:'Penggunaan AI Layanan Kefarmasian'},
    {id:'m2-sumpah',title:'Sumpah Apoteker Perspektif Islam'},
-   {id:'m2-uu',title:'Update Per-UU Kefarmasian 2026'}]},
+   {id:'m2-uu',title:'Update Per-UU Kefarmasian 2026'},
+   {id:'m2-pio',title:'PIO, Konseling, dan Home Pharmacy Care'},
+   {id:'m2-perilaku',title:'Perilaku Kesehatan dan Peran Apoteker'}]},
  {id:'pmk',title:'Regulasi dan PMK',sub:'Peraturan Menteri Kesehatan',ic:'℞',icBg:'var(--orange-soft)',icFg:'var(--orange-text)',typed:true,
   desc:'Nomor peraturan, tahun, dan pasal yang dirujuk materi.',
   items:[{id:'pmk-kefarmasian',title:'Regulasi Kefarmasian (UU, PP, PMK, Per BPOM)'}]}

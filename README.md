@@ -83,9 +83,9 @@ Hasilnya `dist/latihan-ukai-farmasi.html`: satu file berisi semua soal dan gamba
 |---|---|---|
 | Jarkom (bank soal sumber) | 8 paket CIMOL/MCQ 2019–2022 | 489 |
 | Materi MCQ 1 | Konas-Kotranas, Obat Publik, Penjaminan Mutu, Regulasi Distribusi, Standar Pelayanan Puskesmas | 427 |
-| Materi MCQ 2 | Pajak, Penetapan Harga, Resep/OWA, Swamedikasi, Perizinan, Pengendalian, AI, Sumpah Apoteker, Update Per-UU | 825 |
+| Materi MCQ 2 | Pajak, Penetapan Harga, Resep/OWA, Swamedikasi, Perizinan, Pengendalian, AI, Sumpah Apoteker, Update Per-UU, PIO-Konseling-Home Care, Perilaku Kesehatan | 1.019 |
 | Regulasi & PMK | Identifikasi regulasi lintas materi (nomor, tahun, pasal) | 90 |
-| **Total** | | **1.831** |
+| **Total** | | **2.025** |
 
 Setiap paket materi memiliki dua sesi: **teori** (jumlah menyesuaikan kedalaman PPT) dan **studi kasus** (50 butir).
 
