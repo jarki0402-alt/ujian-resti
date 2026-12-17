@@ -102,19 +102,24 @@ h1,h2,h3,h4,p{margin:0}
 /* ===== Beranda ===== */
 .hero h1{font-weight:800;font-size:clamp(2.6rem,7.5vw,4.8rem);line-height:.94;letter-spacing:-.045em;max-width:12ch}
 .hero p{margin-top:16px;font-size:18px;color:var(--ink-2);max-width:48ch;font-weight:500}
+/* Pilihan blok di beranda */
+.blok-tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:18px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.blok-tabs button{min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;color:var(--ink);background:transparent;cursor:pointer}
+.blok-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.blok-tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .home-cats{display:grid;gap:16px;margin-top:26px;align-items:start}
 @media (min-width:640px){.home-cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cat{padding:0;overflow:hidden;color:#10163A}
-.cat[data-cat="jarkom"]{background:#2340D6;color:#FFFFFF}
-.cat[data-cat="mcq1"]{background:#F6DD4B}
-.cat[data-cat="mcq2"]{background:#A6E6C8}
+.cat[data-cat$="jarkom"]{background:#2340D6;color:#FFFFFF}
+.cat[data-cat$="mcq1"]{background:#F6DD4B}
+.cat[data-cat$="mcq2"]{background:#A6E6C8}
 .cat[data-cat="pmk"]{background:#FF9C85}
 .cat-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t c" "n n";gap:10px;align-items:start;width:100%;text-align:left;padding:26px 26px 24px;min-height:230px;border-radius:28px;color:inherit}
 .cat-row:hover{filter:brightness(.97)}
 .cat-row > span:nth-of-type(2){grid-area:t}
 .cat-row .chev{grid-area:c}
 .cat-row:focus-visible{outline-color:#10163A;outline-offset:-6px}
-.cat[data-cat="jarkom"] .cat-row:focus-visible{outline-color:#F6DD4B}
+.cat[data-cat$="jarkom"] .cat-row:focus-visible{outline-color:#F6DD4B}
 .cat .cat-ic{display:none}
 .cat-ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:18px}
 .cat-t{display:block;font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1}
@@ -122,8 +127,8 @@ h1,h2,h3,h4,p{margin:0}
 .cat-n{grid-area:n;align-self:end;display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:clamp(3.6rem,8vw,5.6rem);line-height:.82;letter-spacing:-.05em;margin-top:28px}
 .cat-n small{font-size:17px;font-weight:600;letter-spacing:0}
 .cat-n.none small{font-size:16px;font-weight:700;letter-spacing:0;background:#10163A;color:#F6DD4B;border-radius:999px;padding:6px 14px}
-.cat[data-cat="jarkom"] .cat-n{color:#F6DD4B}
-.cat[data-cat="jarkom"] .cat-n small{color:#FFFFFF}
+.cat[data-cat$="jarkom"] .cat-n{color:#F6DD4B}
+.cat[data-cat$="jarkom"] .cat-n small{color:#FFFFFF}
 .chev{width:24px;height:24px;color:currentColor;opacity:.8;transition:transform .2s}
 [aria-expanded="true"] .chev{transform:rotate(90deg)}
 .files{display:grid;gap:8px;padding:0 14px 16px}
@@ -375,3 +380,9 @@ button.hist-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .side{--navy:#DCE2FF;--on-navy:#10163A}
 .score .donut{--line-2:rgba(255,255,255,.55)}
 .score .donut circle:first-of-type{stroke:rgba(255,255,255,.18)}
+
+/* Tabel di dalam soal (misalnya data analisis ABC) */
+.stem table{border-collapse:collapse;margin:12px 0 4px;font-size:15px;font-weight:500;width:100%;max-width:560px}
+.stem th,.stem td{border:1.5px solid var(--line-2);padding:6px 10px;text-align:left}
+.stem th{background:var(--soft-2);font-weight:800}
+.stem td:nth-child(n+2),.stem th:nth-child(n+2){text-align:right}

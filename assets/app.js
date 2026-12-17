@@ -8,8 +8,8 @@ const LS={
   set(k,v){const j=JSON.stringify(v);if(!LS_OK){MEM[k]=j;return true}try{localStorage.setItem(k,j);return true}catch(e){return false}},
   del(k){delete MEM[k];try{if(LS_OK)localStorage.removeItem(k)}catch(e){}}
 };
-const K={sess:'ukai.v1.session',wrong:'ukai.v1.wrong',hist:'ukai.v1.history',theme:'ukai.v1.theme'};
-const TARGET=70; // target latihan pribadi, bukan ambang resmi UKAI
+const K={sess:'ukai.v1.session',wrong:'ukai.v1.wrong',hist:'ukai.v1.history',theme:'ukai.v1.theme',blok:'ukai.v1.blok'};
+const TARGET=70; // target latihan pribadi, bukan ambang kelulusan resmi
 const LETTERS='ABCDEFGHIJ';
 
 /* ================= BANK SOAL ================= */
@@ -19,9 +19,17 @@ const isEssay=q=>!q.o||q.o.length===0;
 const isScored=q=>!isEssay(q)&&q.a!==null&&q.a!==undefined&&!q.x;
 const correctSet=q=>q.a===null||q.a===undefined?[]:(Array.isArray(q.a)?q.a:[q.a]);
 
+/* ================= BLOK ================= */
+/* Paket Blok 21 memakai awalan id "b21-"; paket tanpa awalan adalah Blok 20. */
+const BLOKS=[20,21];
+const blokOfBank=id=>/^b21-/.test(id)?21:20;
+const blokOfQid=qid=>blokOfBank(String(qid).split('#')[0]);
+let BLOK=(b=>BLOKS.includes(b)?b:21)(LS.get(K.blok,21));
+const blokQs=b=>Object.entries(BANKS).filter(([id])=>blokOfBank(id)===b).flatMap(([,l])=>l);
+
 /* ================= MENU ================= */
 const MENU=[
- {id:'jarkom',title:'Jarkom',sub:'Soal tahun lalu',ic:'J',icBg:'var(--navy)',icFg:'var(--on-navy)',typed:false,
+ {id:'jarkom',blok:20,title:'Jarkom',sub:'Soal tahun lalu',ic:'J',icBg:'var(--navy)',icFg:'var(--on-navy)',typed:false,
   desc:'Soal recall asli angkatan sebelumnya, dengan kunci dan pembahasan.',
   items:[
    {id:'jk-cimol1',title:'CIMOL 1 Blok 20 Akt 2022'},
@@ -32,15 +40,15 @@ const MENU=[
    {id:'jk-mcq2-2020',title:'Soal MCQ 2 Blok 20 2020'},
    {id:'jk-mcq1-2019',title:'MCQ 1 2019'},
    {id:'jk-mcq2-2019',title:'MCQ 2 2019 Blok 20'}]},
- {id:'mcq1',title:'Materi MCQ 1',sub:'Pendalaman PPT',ic:'M1',icBg:'var(--blue-soft)',icFg:'var(--blue-text)',typed:true,
-  desc:'Teori dari isi PPT dan studi kasus gaya CBT UKAI.',
+ {id:'mcq1',blok:20,title:'Materi MCQ 1',sub:'Pendalaman PPT',ic:'M1',icBg:'var(--blue-soft)',icFg:'var(--blue-text)',typed:true,
+  desc:'Teori dari isi PPT dan studi kasus gaya CBT.',
   items:[
    {id:'m1-konas',title:'Konas dan Kotranas 2026'},
    {id:'m1-obatpublik',title:'Obat Publik 2026'},
    {id:'m1-mutu',title:'Penjaminan Mutu Apotek 2026'},
    {id:'m1-distribusi',title:'Regulasi Distribusi Obat Blok 20'},
    {id:'m1-puskesmas',title:'Standar Pelayanan Kefarmasian Puskesmas 2026'}]},
- {id:'mcq2',title:'Materi MCQ 2',sub:'Pendalaman PPT',ic:'M2',icBg:'var(--amber-soft)',icFg:'var(--amber-text)',typed:true,
+ {id:'mcq2',blok:20,title:'Materi MCQ 2',sub:'Pendalaman PPT',ic:'M2',icBg:'var(--amber-soft)',icFg:'var(--amber-text)',typed:true,
   desc:'Manajemen, perizinan, pelayanan, harga, pajak, AI, dan etika.',
   items:[
    {id:'m2-pajak',title:'Pajak di Apotek 2026'},
@@ -54,9 +62,52 @@ const MENU=[
    {id:'m2-uu',title:'Update Per-UU Kefarmasian 2026'},
    {id:'m2-pio',title:'PIO, Konseling, dan Home Pharmacy Care'},
    {id:'m2-perilaku',title:'Perilaku Kesehatan dan Peran Apoteker'}]},
- {id:'pmk',title:'Regulasi dan PMK',sub:'Peraturan Menteri Kesehatan',ic:'℞',icBg:'var(--orange-soft)',icFg:'var(--orange-text)',typed:true,
+ {id:'pmk',blok:20,title:'Regulasi dan PMK',sub:'Peraturan Menteri Kesehatan',ic:'℞',icBg:'var(--orange-soft)',icFg:'var(--orange-text)',typed:true,
   desc:'Nomor peraturan, tahun, dan pasal yang dirujuk materi.',
-  items:[{id:'pmk-kefarmasian',title:'Regulasi Kefarmasian (UU, PP, PMK, Per BPOM)'}]}
+  items:[{id:'pmk-kefarmasian',title:'Regulasi Kefarmasian (UU, PP, PMK, Per BPOM)'}]},
+ /* ---------- BLOK 21 ---------- */
+ {id:'b21-jarkom',blok:21,title:'Jarkom',sub:'Soal tahun lalu',ic:'J',icBg:'var(--navy)',icFg:'var(--on-navy)',typed:false,
+  desc:'Soal recall asli angkatan sebelumnya, dengan kunci dan pembahasan.',
+  items:[
+   {id:'b21-jk-cimol1',title:'CIMOL 1 Blok 21 Akt 2022'},
+   {id:'b21-jk-cimol2',title:'CIMOL 2 Blok 21 Akt 2022'},
+   {id:'b21-jk-mcq1-2021',title:'MCQ 1 Blok 21 Tahun 2021'},
+   {id:'b21-jk-mcq2-2021',title:'MCQ 2 Blok 21 Tahun 2021'},
+   {id:'b21-jk-mcq1-2020',title:'MCQ 1 Blok 21 Tahun 2020'},
+   {id:'b21-jk-mcq2-2020',title:'MCQ 2 Blok 21 Tahun 2020'},
+   {id:'b21-jk-mcq1-2019',title:'MCQ 1 Blok 21 Tahun 2019'},
+   {id:'b21-jk-mcq2-2019',title:'MCQ 2 Blok 21 Tahun 2019'},
+   {id:'b21-jk-mcq1-2018',title:'MCQ 1 Blok 21 Tahun 2018'},
+   {id:'b21-jk-mcq2-2018',title:'MCQ 2 Blok 21 Tahun 2018'},
+   {id:'b21-jk-mcq1-2017',title:'MCQ 1 Blok 21 Tahun 2017'}]},
+ {id:'b21-mcq1',blok:21,title:'Materi MCQ 1',sub:'Pendalaman PPT',ic:'M1',icBg:'var(--blue-soft)',icFg:'var(--blue-text)',typed:true,
+  desc:'Manajemen farmasi rumah sakit: siklus pengelolaan obat sampai SDM dan SIM RS.',
+  items:[
+   {id:'b21-m1-ifrs',title:'Pendahuluan, Klasifikasi RS, IFRS, dan Sistem Satu Pintu'},
+   {id:'b21-m1-dmc',title:'Pendahuluan Drug Management Cycle'},
+   {id:'b21-m1-perencanaan',title:'Perencanaan Obat'},
+   {id:'b21-m1-produksi',title:'Produksi Farmasi di RS'},
+   {id:'b21-m1-inventory',title:'Pengendalian Persediaan (Inventory Control)'},
+   {id:'b21-m1-regulasi',title:'Undang-undang dan Regulasi RS'},
+   {id:'b21-m1-pengadaan',title:'Pengadaan Obat di RS'},
+   {id:'b21-m1-penyimpanan',title:'Penyimpanan Obat di RS'},
+   {id:'b21-m1-standar',title:'Standar Pelayanan Kefarmasian di RS'},
+   {id:'b21-m1-distribusi',title:'Sistem Distribusi Obat, Alkes, dan BMHP di RS'},
+   {id:'b21-m1-sdm',title:'Manajemen SDM dan SIM RS'}]},
+ {id:'b21-mcq2',blok:21,title:'Materi MCQ 2',sub:'Pendalaman PPT',ic:'M2',icBg:'var(--amber-soft)',icFg:'var(--amber-text)',typed:true,
+  desc:'Penggunaan obat, mutu, keselamatan pasien, ICU, JKN, keuangan, etika, dan halal.',
+  items:[
+   {id:'b21-m2-due',title:'Penggunaan Obat, DUE, dan PIO di RS'},
+   {id:'b21-m2-mutu',title:'Manajemen Mutu di RS'},
+   {id:'b21-m2-akreditasi',title:'Akreditasi Rumah Sakit'},
+   {id:'b21-m2-ps',title:'Peran Apoteker dalam Patient Safety'},
+   {id:'b21-m2-sampel',title:'Pengelolaan Obat Sampel'},
+   {id:'b21-m2-icu',title:'Peran Apoteker di ICU'},
+   {id:'b21-m2-jkn',title:'Pendahuluan Asuransi Kesehatan (JKN)'},
+   {id:'b21-m2-farmakoekonomi',title:'Farmakoekonomi dalam Kebijakan Asuransi'},
+   {id:'b21-m2-keuangan',title:'Manajemen Keuangan RS'},
+   {id:'b21-m2-etika',title:'Etika dan Hukum Kesehatan'},
+   {id:'b21-m2-halal',title:'IRK: Konsep Halal dalam Seleksi Obat di RS'}]}
 ];
 const countBank=id=>(BANKS[id]||[]).length;
 const countItem=(cat,item)=>cat.typed?countBank(item.id+':teori')+countBank(item.id+':kasus'):countBank(item.id);
@@ -137,9 +188,9 @@ function topbar(extra){
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  const total=Object.values(BANKS).reduce((s,b)=>s+b.length,0);
-  const scoredAll=Object.values(BANKS).flat().filter(isScored).length;
-  const wrong=LS.get(K.wrong,[]).filter(id=>Q[id]);
+  const all=blokQs(BLOK),total=all.length;
+  const scoredAll=all.filter(isScored).length;
+  const wrong=LS.get(K.wrong,[]).filter(id=>Q[id]&&blokOfQid(id)===BLOK);
   const hist=LS.get(K.hist,[]);
   const s=LS.get(K.sess,null);
   const resume=s&&!s.done&&s.items&&s.items.every(it=>Q[it.qid]);
@@ -147,8 +198,9 @@ function renderHome(){
   app().innerHTML=topbar(`<button class="pill hide-sm" data-act="history">Riwayat skor</button>`)+`
   <div class="narrow">
   <section class="hero" style="padding:18px 4px 6px">
-    <h1>Persiapan UKAI Blok 20</h1>
-    <p>${total} soal siap dikerjakan. Setiap soal dibedah sampai ke pengecohnya.</p>
+    <div class="blok-tabs" role="tablist" aria-label="Pilih blok">${BLOKS.map(b=>`<button role="tab" data-act="blok" data-v="${b}" aria-selected="${b===BLOK}">Blok ${b}</button>`).join('')}</div>
+    <h1>Persiapan MCQ Blok ${BLOK}</h1>
+    <p>${total?`${total} soal siap dikerjakan. Setiap soal dibedah sampai ke pengecohnya.`:'Bank soal blok ini sedang disusun.'}</p>
   </section>
   ${resume?`<div class="card" style="margin-top:20px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
      <div style="display:flex;gap:14px;align-items:center">${ring(Object.keys(s.ans).length/s.items.length,56,9,'Progres sesi')}
@@ -156,7 +208,7 @@ function renderHome(){
      <div style="display:flex;gap:8px"><button class="btn btn-sm" data-act="discard">Buang</button><button class="btn btn-navy btn-sm" data-act="resume">Lanjutkan</button></div>
    </div>`:''}
   <div class="home-cats">
-   ${MENU.map(c=>{const n=countCat(c),ex=!!open[c.id];return `<section class="card cat" data-cat="${c.id}">
+   ${MENU.filter(c=>c.blok===BLOK).map(c=>{const n=countCat(c),ex=!!open[c.id];return `<section class="card cat" data-cat="${c.id}">
      <button class="cat-row" data-act="toggle-cat" data-id="${c.id}" aria-expanded="${ex}">
        <span class="cat-ic" style="background:${c.icBg};color:${c.icFg}" aria-hidden="true">${c.ic}</span>
        <span><span class="cat-t">${c.title}</span><span class="cat-d" style="display:block">${c.sub}, ${c.items.length} paket</span></span>
@@ -169,7 +221,7 @@ function renderHome(){
   </div>
   <h2 style="font-weight:800;font-size:20px;margin:30px 4px 12px">Latihan lain</h2>
   <div class="extras">
-    <button class="extra" data-act="tryout" ${scoredAll?'':'disabled'}><b>Tryout campuran</b><span>Soal acak dari semua paket. ${scoredAll} soal dinilai.</span></button>
+    <button class="extra" data-act="tryout" ${scoredAll?'':'disabled'}><b>Tryout campuran</b><span>Soal acak dari semua paket Blok ${BLOK}. ${scoredAll} soal dinilai.</span></button>
     <button class="extra" data-act="wrongbank" ${wrong.length?'':'disabled'}><b>Ulangi yang salah</b><span>${wrong.length?wrong.length+' soal menunggu. Keluar dari daftar setelah dijawab benar.':'Soal yang salah akan terkumpul di sini.'}</span></button>
     <button class="extra" data-act="history"><b>Riwayat skor</b><span>${hist.length?hist.length+' sesi tercatat.':'Belum ada sesi selesai.'}</span></button>
   </div>
@@ -183,14 +235,14 @@ function renderType(){
   const nt=countBank(it.id+':teori'),nk=countBank(it.id+':kasus');
   app().innerHTML=topbar(`<button class="pill" data-act="home">${I.back.replace('<svg','<svg width="16" height="16"')}Menu</button>`)+`
   <div class="narrow">
-  <span class="pill soft">${c.title}</span>
+  <span class="pill soft">Blok ${c.blok}, ${c.title}</span>
   <h1 style="font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:12px 4px 6px">${it.title}</h1>
   <p class="muted" style="font-weight:600;margin:0 4px 20px">Pilih jenis soal.</p>
   <div style="display:grid;gap:10px">
     <button class="pick" data-act="pick-type" data-type="teori" ${nt?'':'disabled'}><span class="cat-ic" style="width:44px;height:44px;border-radius:14px;background:var(--blue-soft);color:var(--blue-text)">T</span>
       <span><b>Soal teori</b> <span class="pill ${nt?'navy':'soft'}" style="padding:2px 10px;font-size:12px;margin-left:6px">${nt?nt+' soal':'Menyusul'}</span><small>Pilihan ganda dari poin-poin materi di PPT.</small></span></button>
     <button class="pick" data-act="pick-type" data-type="kasus" ${nk?'':'disabled'}><span class="cat-ic" style="width:44px;height:44px;border-radius:14px;background:var(--amber-soft);color:var(--amber-text)">K</span>
-      <span><b>Studi kasus</b> <span class="pill ${nk?'navy':'soft'}" style="padding:2px 10px;font-size:12px;margin-left:6px">${nk?nk+' soal':'Menyusul'}</span><small>Vignette standar CBT UKAI, topiknya dikunci pada isi PPT ini.</small></span></button>
+      <span><b>Studi kasus</b> <span class="pill ${nk?'navy':'soft'}" style="padding:2px 10px;font-size:12px;margin-left:6px">${nk?nk+' soal':'Menyusul'}</span><small>Vignette gaya CBT, topiknya dikunci pada isi PPT ini.</small></span></button>
   </div></div>`;
 }
 
@@ -395,7 +447,7 @@ function renderResult(){
       </div>
     </div>
   </section>
-  <p class="muted" style="font-size:13px;font-weight:600;margin:10px 6px 0">Target 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi UKAI.</p>
+  <p class="muted" style="font-size:13px;font-weight:600;margin:10px 6px 0">Target 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi.</p>
   <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px">
     ${wrongN?`<button class="btn btn-navy" data-act="retry-wrong">Ulangi ${wrongN} soal salah dan kosong</button>`:''}
     <button class="btn btn-white" data-act="retry">Ulangi seluruh paket</button>
@@ -443,7 +495,9 @@ function saveHistory(entry){
 // Mencari kembali paket soal dari judul sesi (untuk sesi lama yang hanya menyimpan ringkasan).
 function poolByTitle(t){
   if(!t)return null;
-  if(t==='Tryout campuran')return {kind:'tryout',title:t,pool:Object.values(BANKS).flat().filter(isScored).map(q=>q.qid)};
+  // "Tryout campuran" tanpa nomor blok berasal dari versi lama yang hanya berisi Blok 20.
+  const tm=t.match(/^Tryout campuran(?: Blok (\d+))?$/);
+  if(tm)return {kind:'tryout',title:t,pool:blokQs(tm[1]?+tm[1]:20).filter(isScored).map(q=>q.qid)};
   for(const c of MENU)for(const it of c.items){
     if(c.typed){for(const [ty,suf] of [['teori',', soal teori'],['kasus',', studi kasus']])
       if(t===it.title+suf&&BANKS[it.id+':'+ty])return {kind:'bank',title:t,pool:BANKS[it.id+':'+ty].map(q=>q.qid),cat:c.id}}
@@ -486,7 +540,7 @@ function renderHistory(){
   app().innerHTML=topbar(`<button class="pill" data-act="home">Menu utama</button>`)+`<div class="narrow">
   <h1 style="font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);margin:8px 4px 16px">Riwayat skor</h1>
   ${h.length?`<p class="muted" style="font-size:14px;font-weight:600;margin:0 4px 12px">Ketuk sesi untuk membuka detail jawaban dan pembahasannya. ${HIST_DETAIL} sesi terakhir disimpan lengkap.</p>
-   <div class="rev">${h.map((x,i)=>{const ok=!!histSession(x),meta=`${new Date(x.d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}, mode ${x.m==='ujian'?'ujian':'belajar'}, ${x.b} dari ${x.n} benar`;
+   <div class="rev">${h.map((x,i)=>{const ok=!!histSession(x),bk=x.s&&x.s.it&&x.s.it[0]?`Blok ${blokOfQid(x.s.it[0][0])}, `:'',meta=`${bk}${new Date(x.d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}, mode ${x.m==='ujian'?'ujian':'belajar'}, ${x.b} dari ${x.n} benar`;
      const inner=`<span class="rev-no ${x.p>=TARGET?'s-ok':'s-no'}" style="width:52px;height:52px;font-size:16px;flex:none">${x.p}</span>
        <span style="flex:1;min-width:0"><span style="display:block;font-weight:800">${x.t}</span><span class="rev-st" style="display:block">${meta}${ok?'':'. Sesi lama: hanya ringkasan.'}</span></span>`;
      return `<button type="button" class="card hist-row" data-act="hist-open" data-i="${i}" aria-label="Buka ${ok?'detail':'ringkasan'}: ${x.t}, nilai ${x.p}">${inner}${I.chev}</button>`}).join('')}</div>
@@ -508,8 +562,9 @@ document.addEventListener('click',e=>{
       if(c.typed)go('type',{cat:c.id,item:it.id});else openPool('bank',it.title,BANKS[it.id].map(q=>q.qid),c.id);break}
     case 'pick-type':{const c=MENU.find(x=>x.id===VIEW.cat),it=c.items.find(x=>x.id===VIEW.item),t=b.dataset.type;
       openPool('bank',it.title+(t==='teori'?', soal teori':', studi kasus'),BANKS[it.id+':'+t].map(q=>q.qid),c.id);break}
-    case 'tryout':openPool('tryout','Tryout campuran',Object.values(BANKS).flat().filter(isScored).map(q=>q.qid));break;
-    case 'wrongbank':openPool('wrong','Ulangi soal yang pernah salah',LS.get(K.wrong,[]).filter(id=>Q[id]));break;
+    case 'blok':BLOK=+b.dataset.v;LS.set(K.blok,BLOK);go('home',{open:{}});break;
+    case 'tryout':openPool('tryout','Tryout campuran Blok '+BLOK,blokQs(BLOK).filter(isScored).map(q=>q.qid));break;
+    case 'wrongbank':openPool('wrong','Ulangi soal yang pernah salah, Blok '+BLOK,LS.get(K.wrong,[]).filter(id=>Q[id]&&blokOfQid(id)===BLOK));break;
     case 'history':go('history');break;
     case 'clear-hist':ask('Hapus seluruh riwayat skor? Tindakan ini tidak bisa dibatalkan.','Hapus riwayat',()=>{LS.del(K.hist);render()},true);break;
     case 'hist-open':{const x=LS.get(K.hist,[])[+b.dataset.i];if(!x)break;const hs=histSession(x);

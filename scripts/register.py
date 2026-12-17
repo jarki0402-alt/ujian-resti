@@ -1,7 +1,8 @@
-# Mendaftarkan semua file di data/ ke index.html secara otomatis (urut: aset, jarkom, mcq1, mcq2, pmk).
+# Mendaftarkan semua file di data/ ke index.html secara otomatis (urut: aset, Blok 20 jarkom/mcq1/mcq2/pmk, lalu Blok 21).
 import os,re
 files=sorted(f for f in os.listdir('data') if f.endswith('.js') and f!='_assets.js')
-order=lambda f:(['jk-','m1-','m2-','pmk'].index(next(p for p in ['jk-','m1-','m2-','pmk'] if f.startswith(p))),f)
+P=['jk-','m1-','m2-','pmk','b21-jk-','b21-m1-','b21-m2-']
+order=lambda f:(max(i for i,p in enumerate(P) if f.startswith(p)),f)
 files.sort(key=order)
 s=open('index.html').read()
 s=re.sub(r'<script src="data/(?!_assets)[^"]+"></script>\n','',s)

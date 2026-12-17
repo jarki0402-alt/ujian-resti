@@ -1,6 +1,7 @@
-# Latihan Soal Ujian Mandiri Farmasi – Persiapan UKAI
+# Latihan Soal Mandiri Farmasi – Persiapan MCQ Blok
 
-Aplikasi latihan soal Blok 20: Jarkom, Materi MCQ 1, Materi MCQ 2, dan Regulasi PMK.
+Aplikasi latihan soal MCQ blok, dengan pilihan **Blok 20** dan **Blok 21** di halaman utama.
+Blok 20: Jarkom, Materi MCQ 1, Materi MCQ 2, dan Regulasi PMK. Blok 21: Jarkom, Materi MCQ 1, dan Materi MCQ 2.
 Situs statis tanpa proses build: HTML, CSS, dan JavaScript murni (Tailwind via CDN).
 
 ## Struktur
@@ -69,15 +70,18 @@ ID untuk Materi MCQ 1, Materi MCQ 2, dan Regulasi memakai akhiran tipe soal:
 node scripts/build-single.mjs
 ```
 
-Hasilnya `dist/latihan-ukai-farmasi.html`: satu file berisi semua soal dan gambar, bisa dibuka tanpa server. Tailwind dan font tetap dimuat dari internet, sehingga tampilan paling rapi saat online.
+Hasilnya `dist/latihan-mcq-blok-farmasi.html`: satu file berisi semua soal dan gambar, bisa dibuka tanpa server. Tailwind dan font tetap dimuat dari internet, sehingga tampilan paling rapi saat online.
 
 ## Catatan
 
 - Progres, soal yang salah, dan riwayat skor tersimpan di browser masing-masing pengguna (localStorage), tidak dikirim ke server.
-- Target nilai 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi UKAI.
+- Target nilai 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi.
+- Pilihan blok tersimpan di browser; paket ber-ID `b21-` otomatis masuk Blok 21, selain itu Blok 20.
 - Kunci bertanda keyakinan rendah sebaiknya dikonfirmasi ke dosen pengampu.
 
 ## Isi bank soal (versi lengkap)
+
+### Blok 20
 
 | Kategori | Paket | Butir |
 |---|---|---|
@@ -85,17 +89,27 @@ Hasilnya `dist/latihan-ukai-farmasi.html`: satu file berisi semua soal dan gamba
 | Materi MCQ 1 | Konas-Kotranas, Obat Publik, Penjaminan Mutu, Regulasi Distribusi, Standar Pelayanan Puskesmas | 427 |
 | Materi MCQ 2 | Pajak, Penetapan Harga, Resep/OWA, Swamedikasi, Perizinan, Pengendalian, AI, Sumpah Apoteker, Update Per-UU, PIO-Konseling-Home Care, Perilaku Kesehatan | 1.019 |
 | Regulasi & PMK | Identifikasi regulasi lintas materi (nomor, tahun, pasal) | 90 |
-| **Total** | | **2.025** |
+| **Total Blok 20** | | **2.025** |
 
-Setiap paket materi memiliki dua sesi: **teori** (jumlah menyesuaikan kedalaman PPT) dan **studi kasus** (50 butir).
+### Blok 21
+
+| Kategori | Paket | Butir |
+|---|---|---|
+| Jarkom (bank soal sumber) | 11 paket: CIMOL 1–2, MCQ 1 2017–2021, MCQ 2 2018–2021 | 587 |
+| Materi MCQ 1 | IFRS & satu pintu, DMC, Perencanaan, Produksi, Inventory Control, Regulasi RS, Pengadaan, Penyimpanan, Standar Pelayanan Kefarmasian, Distribusi, SDM & SIM RS | 759 |
+| Materi MCQ 2 | DUE & PIO, Mutu, Akreditasi, Patient Safety, Obat Sampel/Donasi/IP, ICU, JKN, Farmakoekonomi, Keuangan RS, Etika & Hukum, Konsep Halal | 767 |
+| **Total Blok 21** | | **2.113** |
+
+Setiap paket materi memiliki dua sesi: **teori** dan **studi kasus**. Kunci Jarkom Blok 21 mengikuti sorotan kunci sumber bila soalnya sama; bila sorotan bertentangan dengan PPT atau perhitungan, kunci mengikuti PPT dan alasannya dicatat di bawah pembahasan.
 
 ## Skrip pemeliharaan
 
 ```bash
 python3 scripts/register.py                  # daftarkan semua file data/ ke index.html
 node scripts/shuffle-options.js data/FILE.js # acak posisi kunci (deterministik) untuk paket baru
+node scripts/shuffle-options.js --balance data/FILE.js # acak sambil meratakan sebaran kunci A–E
 node scripts/validate.js                     # periksa kunci, bedah opsi, gambar, nomor ganda
-node scripts/build-single.mjs                # buat dist/latihan-ukai-farmasi.html (offline)
+node scripts/build-single.mjs                # buat dist/latihan-mcq-blok-farmasi.html (offline)
 ```
 
 Alur menambah paket baru: simpan file di `data/` → `shuffle-options.js` → `register.py` → `validate.js` → commit dan push.
@@ -108,10 +122,10 @@ Alur menambah paket baru: simpan file di `data/` → `shuffle-options.js` → `r
 
 ## Versi offline
 
-File `offline/latihan-ukai-farmasi.html` berisi seluruh aplikasi dan bank soal dalam satu file.
+File `offline/latihan-mcq-blok-farmasi.html` berisi seluruh aplikasi dan bank soal dalam satu file.
 Bisa dibuka langsung di browser tanpa server, misalnya untuk dibagikan lewat WhatsApp atau Google Drive.
 Perbarui file ini setiap kali bank soal berubah:
 
 ```bash
-node scripts/build-single.mjs && cp dist/latihan-ukai-farmasi.html offline/
+node scripts/build-single.mjs && cp dist/latihan-mcq-blok-farmasi.html offline/
 ```

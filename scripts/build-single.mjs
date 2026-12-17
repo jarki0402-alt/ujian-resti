@@ -1,5 +1,5 @@
 // Menggabungkan proyek menjadi satu file HTML (untuk dibuka offline atau dibagikan).
-// Jalankan: node scripts/build-single.mjs  ->  hasil di dist/latihan-ukai-farmasi.html
+// Jalankan: node scripts/build-single.mjs  ->  hasil di dist/latihan-mcq-blok-farmasi.html
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 let html = read('index.html');
@@ -14,5 +14,5 @@ html = html.replace(/<script src="(?!https?:)([^"]+)"><\/script>/g, (_, src) => 
   return `<script>\n${code}</script>`;
 });
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
-writeFileSync(new URL('../dist/latihan-ukai-farmasi.html', import.meta.url), html);
-console.log('Selesai: dist/latihan-ukai-farmasi.html');
+writeFileSync(new URL('../dist/latihan-mcq-blok-farmasi.html', import.meta.url), html);
+console.log('Selesai: dist/latihan-mcq-blok-farmasi.html');
