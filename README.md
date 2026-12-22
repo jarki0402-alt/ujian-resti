@@ -1,7 +1,7 @@
 # Latihan Soal Mandiri Farmasi – Persiapan MCQ Blok
 
-Aplikasi latihan soal MCQ blok, dengan pilihan **Blok 20** dan **Blok 21** di halaman utama.
-Blok 20: Jarkom, Materi MCQ 1, Materi MCQ 2, dan Regulasi PMK. Blok 21: Jarkom, Materi MCQ 1, dan Materi MCQ 2.
+Aplikasi latihan soal MCQ blok, dengan pilihan **Blok 2**, **Blok 20**, dan **Blok 21** di halaman utama.
+Blok 2: Jarkom (dengan paket khusus Prediksi keluar), Kimia Organik II, Kimia Medisinal, Biokimia, dan Bahan Baku Halal. Blok 20: Jarkom, Materi MCQ 1, Materi MCQ 2, dan Regulasi PMK. Blok 21: Jarkom, Materi MCQ 1, dan Materi MCQ 2.
 Situs statis tanpa proses build: HTML, CSS, dan JavaScript murni (Tailwind via CDN).
 
 ## Struktur
@@ -76,10 +76,25 @@ Hasilnya `dist/latihan-mcq-blok-farmasi.html`: satu file berisi semua soal dan g
 
 - Progres, soal yang salah, dan riwayat skor tersimpan di browser masing-masing pengguna (localStorage), tidak dikirim ke server.
 - Target nilai 70 adalah patokan latihan pribadi, bukan ambang kelulusan resmi.
-- Pilihan blok tersimpan di browser; paket ber-ID `b21-` otomatis masuk Blok 21, selain itu Blok 20.
+- Pilihan blok tersimpan di browser; paket ber-ID `b2-` otomatis masuk Blok 2, `b21-` masuk Blok 21, selain itu Blok 20.
+- Soal dengan `pk:1` mendapat label **Prediksi keluar** dan otomatis masuk paket Prediksi keluar di kategori Jarkom bloknya.
 - Kunci bertanda keyakinan rendah sebaiknya dikonfirmasi ke dosen pengampu.
 
 ## Isi bank soal (versi lengkap)
+
+### Blok 2
+
+| Kategori | Paket | Butir |
+|---|---|---|
+| Jarkom (bank soal sumber) | 11 paket: MCQ 1–2 ditandai, Blok 2 Lolos, CBT Free, Mochie 2.2, Paracetamol 1, Paracetamol 2, tambahan MCQ 2023, Basreng MCQ 1–2 2023, CIMOL 1 2022 | 743 |
+| Prediksi keluar | Soal bersorotan pink dari file MCQ 1–2 ditandai (dihimpun otomatis) | 151 |
+| Kimia Organik II | Reaksi Radikal, Asam Karboksilat & Nitril, Turunan Asam Karboksilat, Aldehida-Keton, Substitusi Alfa Karbonil | 248 |
+| Kimia Medisinal | Pendahuluan, Penemuan Obat, Teori Reseptor, Akses Obat (SAR), Xenobiotik, Metabolisme Fase 1, Konjugasi | 355 |
+| Biokimia | Konsep Dasar, Asam Amino & Protein, Enzim, Bioenergetika, Karbohidrat, Siklus Krebs, Kimia Lipid, Metabolisme Lipid, Metabolisme Asam Amino, Porfirin, Nukleotida, Sintesis Protein, Hubungan Jalur | 552 |
+| Bahan Baku Halal | Bahan Baku Halal | 45 |
+| **Total Blok 2** | | **1.943** |
+
+Paket Prediksi keluar tidak menambah jumlah butir karena isinya diambil dari paket Jarkom. Kunci Jarkom Blok 2 mengikuti tanda kunci sumber; bila bertentangan dengan PPT, literatur, atau perhitungan, kunci dikoreksi dan alasannya dicatat di bawah pembahasan. Soal yang hanya berupa gambar tanpa teks terbaca, atau terpotong, tidak dimasukkan. File "pct 1&2 blok 2 2024" isinya sama dengan Paracetamol 1 dan 2 sehingga tidak dibuat paket terpisah.
 
 ### Blok 20
 

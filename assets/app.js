@@ -20,11 +20,11 @@ const isScored=q=>!isEssay(q)&&q.a!==null&&q.a!==undefined&&!q.x;
 const correctSet=q=>q.a===null||q.a===undefined?[]:(Array.isArray(q.a)?q.a:[q.a]);
 
 /* ================= BLOK ================= */
-/* Paket Blok 21 memakai awalan id "b21-"; paket tanpa awalan adalah Blok 20. */
-const BLOKS=[20,21];
-const blokOfBank=id=>/^b21-/.test(id)?21:20;
+/* Paket Blok 21 memakai awalan id "b21-", Blok 2 awalan "b2-"; paket tanpa awalan adalah Blok 20. */
+const BLOKS=[2,20,21];
+const blokOfBank=id=>/^b21-/.test(id)?21:/^b2-/.test(id)?2:20;
 const blokOfQid=qid=>blokOfBank(String(qid).split('#')[0]);
-let BLOK=(b=>BLOKS.includes(b)?b:21)(LS.get(K.blok,21));
+let BLOK=(b=>BLOKS.includes(b)?b:2)(LS.get(K.blok,2));
 const blokQs=b=>Object.entries(BANKS).filter(([id])=>blokOfBank(id)===b).flatMap(([,l])=>l);
 
 /* ================= MENU ================= */
@@ -65,6 +65,60 @@ const MENU=[
  {id:'pmk',blok:20,title:'Regulasi dan PMK',sub:'Peraturan Menteri Kesehatan',ic:'℞',icBg:'var(--orange-soft)',icFg:'var(--orange-text)',typed:true,
   desc:'Nomor peraturan, tahun, dan pasal yang dirujuk materi.',
   items:[{id:'pmk-kefarmasian',title:'Regulasi Kefarmasian (UU, PP, PMK, Per BPOM)'}]},
+ /* ---------- BLOK 2 ---------- */
+ {id:'b2-jarkom',blok:2,title:'Jarkom',sub:'Soal tahun lalu',ic:'J',icBg:'var(--navy)',icFg:'var(--on-navy)',typed:false,
+  desc:'Soal recall angkatan sebelumnya, dengan kunci dan pembahasan. Soal bersorotan pink diberi label Prediksi keluar.',
+  items:[
+   {id:'b2-jk-prediksi',title:'Prediksi keluar (sorotan pink)',pool:'prediksi'},
+   {id:'b2-jk-mcq1-tandai',title:'MCQ 1 Blok 2 (ditandai)'},
+   {id:'b2-jk-mcq2-tandai',title:'MCQ 2 Blok 2 (ditandai)'},
+   {id:'b2-jk-lolos',title:'Blok 2 Lolos'},
+   {id:'b2-jk-cbt',title:'Blok 2 MCQ CBT Free'},
+   {id:'b2-jk-mochie22',title:'Mochie 2.2'},
+   {id:'b2-jk-pct1',title:'Paracetamol 1 Blok II'},
+   {id:'b2-jk-pct2',title:'Paracetamol 2 Blok II'},
+   {id:'b2-jk-pct2023',title:'Paracetamol: tambahan MCQ 2023'},
+   {id:'b2-jk-basreng1',title:'Basreng MCQ 1 2023'},
+   {id:'b2-jk-basreng2',title:'Basreng MCQ 2 2023'},
+   {id:'b2-jk-cimol1-2022',title:'CIMOL 1 Blok 2 2022'}]},
+ {id:'b2-kimorg',blok:2,title:'Kimia Organik II',sub:'Pendalaman PPT',ic:'KO',icBg:'var(--amber-soft)',icFg:'var(--amber-text)',typed:true,
+  desc:'Reaksi radikal, asam karboksilat dan turunannya, aldehida-keton, substitusi alfa karbonil.',
+  items:[
+   {id:'b2-ko-radikal',title:'Reaksi Radikal'},
+   {id:'b2-ko-karboksilat',title:'Asam Karboksilat dan Nitril'},
+   {id:'b2-ko-turunan',title:'Turunan Asam Karboksilat dan Kegunaannya'},
+   {id:'b2-ko-aldehid',title:'Aldehida dan Keton: Adisi Nukleofilik'},
+   {id:'b2-ko-alfa',title:'Reaksi Substitusi Alfa Karbonil'}]},
+ {id:'b2-kimed',blok:2,title:'Kimia Medisinal',sub:'Pendalaman PPT',ic:'KM',icBg:'var(--blue-soft)',icFg:'var(--blue-text)',typed:true,
+  desc:'Penemuan obat, reseptor, hubungan struktur-aktivitas, dan metabolisme xenobiotik.',
+  items:[
+   {id:'b2-km-pendahuluan',title:'Pendahuluan Kimia Medisinal'},
+   {id:'b2-km-penemuan',title:'Kimia Medisinal: Penemuan dan Pengembangan Obat'},
+   {id:'b2-km-reseptor',title:'Teori dan Topologi Reseptor'},
+   {id:'b2-km-akses',title:'Akses Obat pada Reaksi Umum (SAR)'},
+   {id:'b2-km-xenobiotik',title:'Reaksi Xenobiotik'},
+   {id:'b2-km-fase1',title:'Metabolisme Obat Fase 1'},
+   {id:'b2-km-konjugasi',title:'Reaksi Konjugasi (Fase 2)'}]},
+ {id:'b2-biokim',blok:2,title:'Biokimia',sub:'Pendalaman PPT',ic:'BK',icBg:'var(--orange-soft)',icFg:'var(--orange-text)',typed:true,
+  desc:'Biomolekul, enzim, bioenergetika, dan jalur metabolisme utama.',
+  items:[
+   {id:'b2-bk-konsep',title:'Ilmu Biokimia: Konsep Dasar dan Desain Metabolisme'},
+   {id:'b2-bk-protein',title:'Asam Amino dan Protein'},
+   {id:'b2-bk-enzim',title:'Enzim'},
+   {id:'b2-bk-bioenergi',title:'Bioenergetika dan Aliran Energi'},
+   {id:'b2-bk-karbo',title:'Metabolisme Karbohidrat'},
+   {id:'b2-bk-krebs',title:'Siklus Asam Sitrat'},
+   {id:'b2-bk-kimialipid',title:'Kimia Lipid'},
+   {id:'b2-bk-metlipid',title:'Metabolisme Lipid'},
+   {id:'b2-bk-asamamino',title:'Metabolisme Asam Amino'},
+   {id:'b2-bk-porfirin',title:'Porfirin dan Pigmen Empedu'},
+   {id:'b2-bk-nukleotida',title:'Biosintesis Nukleotida'},
+   {id:'b2-bk-sintesisprotein',title:'Sintesis Protein'},
+   {id:'b2-bk-hubungan',title:'Hubungan Antar Jalur Metabolisme'}]},
+ {id:'b2-halal',blok:2,title:'Bahan Baku Halal',sub:'Pendalaman PPT',ic:'H',icBg:'var(--navy-soft)',icFg:'var(--navy)',typed:true,
+  desc:'Konsep halal-haram, titik kritis bahan baku, dan regulasi jaminan produk halal.',
+  items:[
+   {id:'b2-hl-bahanbaku',title:'Bahan Baku Halal'}]},
  /* ---------- BLOK 21 ---------- */
  {id:'b21-jarkom',blok:21,title:'Jarkom',sub:'Soal tahun lalu',ic:'J',icBg:'var(--navy)',icFg:'var(--on-navy)',typed:false,
   desc:'Soal recall asli angkatan sebelumnya, dengan kunci dan pembahasan.',
@@ -110,8 +164,10 @@ const MENU=[
    {id:'b21-m2-halal',title:'IRK: Konsep Halal dalam Seleksi Obat di RS'}]}
 ];
 const countBank=id=>(BANKS[id]||[]).length;
-const countItem=(cat,item)=>cat.typed?countBank(item.id+':teori')+countBank(item.id+':kasus'):countBank(item.id);
-const countCat=cat=>cat.items.reduce((s,it)=>s+countItem(cat,it),0);
+/* Item ber-"pool" adalah kumpulan soal bertanda (misalnya prediksi keluar) dari paket lain di blok yang sama. */
+const poolQs=(cat,item)=>blokQs(cat.blok).filter(q=>q.pk);
+const countItem=(cat,item)=>item.pool?poolQs(cat,item).length:cat.typed?countBank(item.id+':teori')+countBank(item.id+':kasus'):countBank(item.id);
+const countCat=cat=>cat.items.reduce((s,it)=>s+(it.pool?0:countItem(cat,it)),0);
 
 /* ================= UTIL ================= */
 const app=()=>document.getElementById('app');
@@ -336,6 +392,7 @@ function renderQuiz(){
   const filled=s.items.filter(x=>s.ans[x.qid]!==undefined||s.open[x.qid]).length,ragu=Object.values(s.flag).filter(Boolean).length;
   const chips=[`<span class="pill navy" style="padding:6px 16px">Soal ${s.idx+1}</span>`];
   if(q.t)chips.push(`<span class="pill soft" style="padding:6px 14px">${q.t}</span>`);
+  if(q.pk)chips.push(`<span class="pill pk" style="padding:6px 14px">Prediksi keluar</span>`);
   if(!isScored(q))chips.push(`<span class="pill soft" style="padding:6px 14px;box-shadow:inset 0 0 0 2px var(--line-2)">Tidak dinilai</span>`);
   else if(q.c==='r'&&reveal)chips.push(`<span class="pill amber" style="padding:6px 14px">Kunci keyakinan rendah</span>`);
   app().innerHTML=`<header class="top no-print">
@@ -559,6 +616,7 @@ document.addEventListener('click',e=>{
     case 'home':go('home',{open:{}});break;
     case 'toggle-cat':VIEW.open=VIEW.open||{};VIEW.open[b.dataset.id]=!VIEW.open[b.dataset.id];render();break;
     case 'item':{const c=MENU.find(x=>x.id===b.dataset.cat),it=c.items.find(x=>x.id===b.dataset.id);
+      if(it.pool){openPool('bank',it.title,poolQs(c,it).map(q=>q.qid),c.id);break}
       if(c.typed)go('type',{cat:c.id,item:it.id});else openPool('bank',it.title,BANKS[it.id].map(q=>q.qid),c.id);break}
     case 'pick-type':{const c=MENU.find(x=>x.id===VIEW.cat),it=c.items.find(x=>x.id===VIEW.item),t=b.dataset.type;
       openPool('bank',it.title+(t==='teori'?', soal teori':', studi kasus'),BANKS[it.id+':'+t].map(q=>q.qid),c.id);break}
